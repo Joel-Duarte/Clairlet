@@ -1,0 +1,37 @@
+experiment:
+  code: D
+  name: Clairlet-2B-ClairletHead
+  backbone: Qwen/Qwen3.5-2B
+  backbone_revision: "15852e8c1636"
+  architecture_mode: field_level_parallel_plus_clairlet_head
+  supervision: verified_labels_plus_head_targets
+  head:
+    hidden_size: 2048
+    route_width: 512
+    route_layers: 2
+    route_heads: 8
+    slot_rank: 32
+    trainable_params: 22391893
+    init_strategy: random_init_with_lexical_embedding_rows
+  dataset_views:
+    train_sft_fields: artifacts/train_field_level.jsonl
+    train_head_targets: artifacts/train_head_targets.jsonl
+    validation: artifacts/validation_field_level.jsonl
+    calibration: artifacts/calibration_field_level.jsonl
+    test: artifacts/test_field_level.jsonl
+  lora:
+    r: 16
+    alpha: 32
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  training:
+    dtype: bfloat16
+    qlora_4bit_fallback: true
+    head_dtype: float32
+    max_seq_len: 2048
+    micro_batch_size: 2
+    grad_accum_steps: 8
+    backbone_lr: 1.0e-4
+    head_lr: 3.0e-4
+    epochs: 3
+    gradient_checkpointing: true
+  hardware_target: "Google Colab L4 24GB (from reserved 200 CU pool)"

@@ -1,0 +1,50 @@
+sources:
+  - name: tasksource-procedural
+    repo_id: tasksource/procedural-extraction
+    revision: "96209870c704"
+    license: MIT
+    commercial_allowed: true
+    redistribution_allowed: true
+    default_config: business_document_extraction
+    pilot_weight: 0.30
+  - name: tasksource-synthetic
+    repo_id: tasksource/synthetic-extraction
+    revision: "084a7cef1519"
+    license: Apache-2.0
+    commercial_allowed: true
+    redistribution_allowed: true
+    default_config: default
+    pilot_weight: 0.25
+  - name: liquidai-structured
+    repo_id: LiquidAI/structured-extraction
+    revision: "8e75ddc465f0"
+    license: Apache-2.0
+    commercial_allowed: true
+    redistribution_allowed: true
+    default_config: default
+    pilot_weight: 0.25
+  - name: localllama-typed
+    repo_id: LocalLLaMA/typed-extraction
+    revision: "00fc13e7b8d1"
+    license: CC-BY-SA-4.0
+    commercial_allowed: true
+    redistribution_allowed: true
+    share_alike: true
+    default_config: default
+    pilot_weight: 0.15
+  - name: tasksource-jev
+    repo_id: tasksource/tasksource-jev-typed-decisions
+    revision: "8df2e5c9a33f"
+    license: mixed-per-row
+    commercial_allowed: false
+    redistribution_allowed: false
+    default_config: extraction
+    pilot_weight: 0.05
+  - name: hiz-guidex
+    repo_id: HiTZ/GuideX_pre-training_data
+    revision: "852ff86658b1"
+    license: Apache-2.0
+    commercial_allowed: true
+    redistribution_allowed: true
+    default_config: default
+    pilot_weight: 0.00

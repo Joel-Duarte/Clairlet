@@ -1,0 +1,36 @@
+experiment:
+  code: C
+  name: Clairlet-0.8B-ClairletHead
+  backbone: Qwen/Qwen3.5-0.8B
+  backbone_revision: "2fc06364715b"
+  architecture_mode: field_level_parallel_plus_clairlet_head
+  supervision: verified_labels_plus_head_targets
+  head:
+    hidden_size: 1024
+    route_width: 256
+    route_layers: 2
+    route_heads: 8
+    slot_rank: 32
+    trainable_params: 9603157
+    init_strategy: random_init_with_lexical_embedding_rows
+  dataset_views:
+    train_sft_fields: artifacts/train_field_level.jsonl
+    train_head_targets: artifacts/train_head_targets.jsonl
+    validation: artifacts/validation_field_level.jsonl
+    calibration: artifacts/calibration_field_level.jsonl
+    test: artifacts/test_field_level.jsonl
+  lora:
+    r: 16
+    alpha: 32
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  training:
+    dtype: bfloat16
+    head_dtype: float32
+    max_seq_len: 2048
+    micro_batch_size: 2
+    grad_accum_steps: 8
+    backbone_lr: 1.5e-4
+    head_lr: 5.0e-4
+    epochs: 3
+    gradient_checkpointing: true
+  hardware_target: "Local RTX 3060 12GB (0 Colab CU)"

@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clairlet"
+version = "0.1.0"
+description = "Clairlet — Small models. Structured intelligence. Lightweight typed extraction research framework inspired by Cloudflare's Clairic architecture."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Clairlet Contributors" }
+]
+keywords = ["information-extraction", "structured-output", "distillation", "qwen", "clairic", "nlp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pydantic>=2.7.0,<3.0.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "pyarrow>=16.0.0",
+    "datasets>=2.20.0",
+    "huggingface-hub>=0.24.0",
+    "tokenizers>=0.19.0",
+    "pyyaml>=6.0.1",
+    "httpx>=0.27.0",
+    "python-dateutil>=2.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "hypothesis>=6.100.0",
+    "ruff>=0.6.0",
+]
+ml = [
+    "torch>=2.4.0",
+    "transformers>=4.57.0",
+    "peft>=0.20.0",
+    "safetensors>=0.4.0",
+    "accelerate>=1.0.0",
+    "jsonschema>=4.21.0,<5.0.0",
+    "xgrammar==0.2.9",
+]
+
+[project.scripts]
+clairlet = "clairlet.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clairlet"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+exclude = ["upstream"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]

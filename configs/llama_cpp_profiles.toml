@@ -1,0 +1,84 @@
+# Phase 34 qualified text-only merged model profiles.
+# Model weights and exported GGUFs are not stored in this repository.
+converter_repository = "https://github.com/ggml-org/llama.cpp"
+converter_commit = "5e01c729d7460409158a8b3c7e97c2056106d4de"
+server_runtime_commit = "59b7165"
+
+[profiles.compact]
+model_id = "Qwen/Qwen3.5-0.8B-Base"
+revision = "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"
+checkpoint_type = "trained"
+adapter_path = "artifacts/phase26_training_matched_continue/qwen35_08b_seed2502_to72000/step_01390_tokens_0072013/adapter"
+adapter_sha256 = "342ed58b36f33ac5a1eb97d4eab051aac90949109b28b9b3dd5602b05a38e97b"
+trained_tokens = 72013
+total_parameters = 763215680
+quantization = "BF16"
+gguf_filename = "C-BF16.gguf"
+gguf_sha256 = "fb4e2ccf5588afdd56628936266e324954cfd2ec4b227f740489fef06e7507d3"
+parallel_slots = 12
+context_checkpoints = 0
+cache_type_k = "f16"
+cache_type_v = "f16"
+max_input_tokens = 3072
+context_size_per_slot = 4096
+batch_size = 512
+license_id = "Apache-2.0"
+
+[profiles.accuracy]
+model_id = "Qwen/Qwen3.5-4B"
+revision = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+checkpoint_type = "trained"
+adapter_path = "artifacts/phase27_colab/runs/autopilot-20261206T202636Z/outputs/artifacts/phase27_training/qwen35_4b_seed2701_recovery1/step_001384_tokens_00072004/adapter"
+adapter_sha256 = "4b38511f0200938835897c54faeebce2b2182fd8e5291cc881a4bb866b0478c0"
+trained_tokens = 72004
+total_parameters = 4205751296
+quantization = "Q8_0"
+gguf_filename = "B-Q8_0.gguf"
+gguf_sha256 = "0eab9278538437f25385a6f58c4c41190629615d30d98eb9ad6bb33849cd5a6a"
+parallel_slots = 4
+context_checkpoints = 0
+cache_type_k = "f16"
+cache_type_v = "f16"
+max_input_tokens = 3072
+context_size_per_slot = 4096
+batch_size = 512
+license_id = "Apache-2.0"
+
+[profiles.accuracy_bf16_reference]
+model_id = "Qwen/Qwen3.5-4B"
+revision = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+checkpoint_type = "trained"
+adapter_path = "artifacts/phase27_colab/runs/autopilot-20261206T202636Z/outputs/artifacts/phase27_training/qwen35_4b_seed2701_recovery1/step_001384_tokens_00072004/adapter"
+adapter_sha256 = "4b38511f0200938835897c54faeebce2b2182fd8e5291cc881a4bb866b0478c0"
+trained_tokens = 72004
+total_parameters = 4205751296
+quantization = "BF16"
+gguf_filename = "B-BF16.gguf"
+gguf_sha256 = "b534e54a1fbe92c0de7d7dbcd1284f6db1329a658f75633141c376e6fd78db02"
+parallel_slots = 4
+context_checkpoints = 0
+cache_type_k = "f16"
+cache_type_v = "f16"
+max_input_tokens = 3072
+context_size_per_slot = 4096
+batch_size = 512
+license_id = "Apache-2.0"
+
+[profiles.phase44_arm_c]
+model_id = "Qwen/Qwen3.5-0.8B-Base"
+revision = "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"
+checkpoint_type = "trained"
+adapter_path = "artifacts/phase43/runs/arm_c/step_00343_tokens_0012006/adapter"
+adapter_sha256 = "05a169784b7e64bdbf014c3284964857a639a3db7f17860d295b86fce115500e"
+trained_tokens = 113588
+total_parameters = 763215680
+quantization = "BF16"
+gguf_filename = "phase44-arm-c-BF16.gguf"
+parallel_slots = 12
+context_checkpoints = 0
+cache_type_k = "f16"
+cache_type_v = "f16"
+max_input_tokens = 3072
+context_size_per_slot = 4096
+batch_size = 512
+license_id = "Apache-2.0"

@@ -1,0 +1,30 @@
+experiment:
+  code: B
+  name: Clairlet-0.8B-Distill-Response
+  backbone: Qwen/Qwen3.5-0.8B
+  backbone_revision: "2fc06364715b"
+  architecture_mode: standard_sft_json
+  supervision: verified_labels_plus_teacher_response_distillation
+  dataset_views:
+    train: artifacts/train_distill.jsonl
+    validation: artifacts/validation_sft.jsonl
+    calibration: artifacts/calibration_sft.jsonl
+    test: artifacts/test_sft.jsonl
+  distillation:
+    teacher_preference: ["cloudflare-27b", "cloudflare-flash-9b"]
+    primary_truth: verified_labels
+    soft_agreement_weight: 0.3
+  lora:
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  training:
+    dtype: bfloat16
+    max_seq_len: 2048
+    micro_batch_size: 2
+    grad_accum_steps: 8
+    learning_rate: 2.0e-4
+    epochs: 3
+    gradient_checkpointing: true
+  hardware_target: "Local RTX 3060 12GB (0 Colab CU)"

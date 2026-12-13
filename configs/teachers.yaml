@@ -1,0 +1,30 @@
+teachers:
+  mock:
+    kind: mock
+    model_id: clairlet/mock-teacher-v1
+    seed: 42
+    error_rate: 0.12
+  cloudflare-27b:
+    kind: cloudflare_api
+    model_id: "@cf/cloudflare/clairic"
+    upstream_repo: Cloudflare/clairic
+    revision: "2c161be5cc71bacd6605b99a8c07547e58cfa434"
+    neurons_per_million_promo: 9091
+    neurons_per_million_standard: 21818
+    promo_until_utc: "2026-12-01T00:00:00Z"
+    role: "Primary teacher during promo; difficult examples & teacher comparison post-Dec-1"
+  cloudflare-flash-9b:
+    kind: cloudflare_api
+    model_id: "@cf/cloudflare/clairic-flash"
+    upstream_repo: Cloudflare/clairic-flash
+    revision: "36ad68b999560f56b57ef16a22180f8cb83c6d77"
+    neurons_per_million_standard: 9091
+    role: "Bulk free-tier teacher post-Dec-1"
+  local-flash:
+    kind: local
+    model_id: Cloudflare/clairic-flash
+    quantized_candidate: stuchapin/Clairic-Flash-W4A16-AutoRound
+    revision: "36ad68b999560f56b57ef16a22180f8cb83c6d77"
+    device: cuda
+    require_clair_head: true
+    status: "Deprioritized on RTX 3060 12 GB (W4A16 requires ~11.1 GiB weights / ~14.2 GiB peak VRAM)"

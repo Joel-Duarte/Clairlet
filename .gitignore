@@ -1,0 +1,53 @@
+# Python / build output
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local datasets, checkpoints, and experiment output
+/data/
+/datasets/
+/artifacts/
+/models/
+/checkpoints/
+/outputs/
+/research/
+/notebooks/
+/configs/colab/
+*.jsonl
+*.parquet
+*.safetensors
+*.gguf
+*.pt
+*.bin
+*.npz
+*.ckpt
+*.log
+*.partial
+
+# Local caches / temporary files
+.cache/
+**/.cache/
+.tmp*/
+.phase*/
+tmp/
+temp/
+*.lock.tmp
+*.swp
+*~

@@ -1,0 +1,13 @@
+pilot:
+  name: clairlet-offline-pilot-v1
+  ingest_limit: 500
+  generate_count: 200
+  generate_seed: 42
+  annotate_teacher: mock
+  annotate_limit: 100
+  audit_sample_size: 100
+  split_ratios:
+    train: 0.70
+    validation: 0.10
+    calibration: 0.10
+    test: 0.10

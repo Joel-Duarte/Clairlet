@@ -1,0 +1,32 @@
+log_level: INFO
+paths:
+  data_dir: data
+  artifacts_dir: artifacts
+  cache_dir: ~/.cache/clairlet
+  config_dir: ~/.config/clairlet
+
+teachers:
+  concurrency: 2
+  max_retries: 4
+  backoff_base_seconds: 1.0
+  request_timeout_seconds: 45.0
+  spend_policy:
+    allow_paid_api: false
+    free_tier_only: true
+    daily_neuron_budget: 8000
+    bulk_hosted_authorized: false
+    pilot_max_requests: 20
+    max_daily_spend_usd: 0.0
+    max_total_spend_usd: 0.0
+    dry_run_default: true
+
+tokenizer:
+  primary_student_model: Qwen/Qwen3.5-0.8B
+  secondary_student_model: Qwen/Qwen3.5-2B
+
+pilot:
+  ingest_limit: 500
+  generate_count: 200
+  generate_seed: 42
+  annotate_limit: 100
+  audit_sample_size: 100

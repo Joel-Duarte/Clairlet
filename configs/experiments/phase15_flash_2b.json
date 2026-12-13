@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "status": "frozen_research_candidate",
+  "surgery_reference": "53b2e95",
+  "runtime_reference": "b4f8b4e",
+  "license_reference": "https://huggingface.co/Qwen/Qwen3.5-2B/blob/15852e8c16360a2fea060d615a32b45270f8a8fc/LICENSE",
+  "backend": {"device": "cuda", "dtype": "bfloat16", "attention": "sdpa", "gdn": "reference", "causal_conv": "reference", "full_schema_fallback": false},
+  "config": {
+    "model_id": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "adapter_path": "artifacts/p8c_2b_corrective_out/final_adapter",
+    "default_arm": "flash-slot",
+    "text_only": true,
+    "date_route": "slot_surface_norm",
+    "boolean_prompt_mode": "targeted_boolean",
+    "enable_deterministic_lists": true,
+    "duration_route": "hybrid",
+    "list_cap_policy": "schema_bounded",
+    "native_finite_types": [],
+    "compact_batch": false
+  },
+  "base_sha256": {
+    "chat_template.jinja": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "config.json": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+    "model.safetensors-00001-of-00001.safetensors": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+    "model.safetensors.index.json": "aca8afed9da75b0f050b408d270766fd77627f1af401e240f61c3b47d0db02f9",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokenizer_config.json": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c"
+  },
+  "adapter_sha256": {
+    "adapter_config.json": "02515801b0efb145c9b5c2577178e3d5c1bd04405ca1dab51d810757034c6abe",
+    "adapter_model.safetensors": "f5a6954db9cc17683dd8ac65cdb94c73489975eea3c182acf6fbe5fcf102e298"
+  },
+  "excluded": ["datetime", "compute", "estimate", "forecast"],
+  "scoring_contract": "historical Phase 14 controls only; v1.0.0 needs a locked natural benchmark and request mapping"
+}
